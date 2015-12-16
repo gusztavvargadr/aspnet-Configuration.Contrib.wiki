@@ -1,17 +1,12 @@
-Welcome to the aspnet-Configuration.Contrib wiki!
-[System.Configuration.ConfigurationManager][SystemConfigurationConfigurationManager]
+In case you like the direction of the new [ASP.NET 5][AspNet5] [configuration system][AspNet5Configuration], and you want to try it for .NET 4.5(.1), but you want to reuse your already existing settings, the custom providers in this repository might be of help for the following scenarios:
 
-## Overview
+## Octopus Deploy variables
 
-In case you like the direction of the new [ASP.NET 5][aspnet] [configuration system][Configuration], and you want to try it for .NET 4.5(.1) too, but first without touching your existing configuration files, these components might be of help. Independently of how weird it is to lock an advanced abstraction to its legacy roots, by using these providers you can easily reuse your current `app.config` or `Web.config` files to wire up the application settings and connection strings in the new system.
+## Classic XML configuration files
 
-## Getting started
+Independently of how weird it is to lock an advanced abstraction to its legacy roots, by using these providers you can easily process your current `Web.config`, `app.config` or other [classic XML configuration files][XML] to wire up the application settings and connection strings in the new system.
 
-Just reference the [NuGet package][NuGet] in your project, which works with the configuration values, to get started. This will add the dependencies to the required core [Configuration][Configuration] packages too.
-
-## Usage
-
-Import the standard `Microsoft.Extensions.Configuration` namespace and add your existing settings:
+To get started, just reference the [ConfigurationManager NuGet package][ConfigurationManagerNuGet] in your project. Import the standard `Microsoft.Extensions.Configuration` namespace and add your application settings:
 
 ```csharp
 var configurationBuilder = new ConfigurationBuilder();
@@ -19,7 +14,7 @@ configurationBuilder.AddAppSettings();
 var configuration = configurationBuilder.Build();
 ```
 
-Given that you have an application setting like:
+Given that you have a configuration file like:
 
 ```xml
 <appSettings>
@@ -27,7 +22,7 @@ Given that you have an application setting like:
 </appSettings>
 ```
 
-You can get the actual value as:
+You can retrieve the value as:
 
 ```csharp
 var value = configuration["AppSettings:Key"];
@@ -65,7 +60,7 @@ Reading the values is as simples as:
 var appSettings = configuration.Get<AppSettings>("AppSettings");
 ```
 
-In most cases, the legacy configuration keys are not set up with the required hierarchy delimiter of `:`. To support getting these values easier, in a configuration like:
+In most cases, the configuration keys are not set up with the default delimiter character `:` of the new system. To support getting these values easier, in a configuration like:
 
 ```xml
 <appSettings>
@@ -75,13 +70,15 @@ In most cases, the legacy configuration keys are not set up with the required hi
 </appSettings>
 ```
 
-You can specify the custom separators and prefixes to use when loading the values:
+You can specify the custom delimiters and prefixes to use when loading settings:
 
 ```csharp
 configurationBuilder.AddAppSettings(".", "Connection");
 ```
 
-You can now add your existing connection strings too:
+This will result in the same values as if the keys were properly separated by `:`.
+
+Besides the application settings, you can add your connection strings too:
 
 ```csharp
 var configurationBuilder = new ConfigurationBuilder();
@@ -97,14 +94,14 @@ Having the usual setup like:
 </connectionStrings>
 ```
 
-Reading the connection information is simply:
+Retrieving the values is simply like:
 
 ```csharp
 var connectionString = configuration["Data:DefaultConnection:ConnectionString"];
 var providerName = configuration["Data:DefaultConnection:ProviderName"];
 ```
 
-Besides the default application configuration, you can load your settings from any custom file too:
+Besides the default application configuration files, you can load your settings from any custom XML file too:
 
 ```csharp
 var configurationBuilder = new ConfigurationBuilder();
@@ -114,24 +111,19 @@ configurationBuilder.AddAppSettings(
 var configuration = configurationBuilder.Build();
 ```
 
-This version, of course, also supports the custom key delimiters and prefixes for application settings and the connection strings setup, too.
+This version, of course, also supports the custom delimiters and prefixes for application setting keys and the connection strings setup, too.
 
-If you like the capabilities of the new configuration subsystem, don't forget to actually migrate your settings to the new, more flexible providers, supporting, for example, working with JSON or loading multiple layers of configuration providers. These libraries are intended to be used only as the very first step of that process.
+If you like the capabilities of the new configuration subsystem, don't forget to actually migrate your settings to the new, more flexible providers, supporting, for example, working with JSON or loading multiple layers of providers. These libraries are intended to be used only as the very first step of that process.
 
-See the [samples][Samples] project for a complete example of all the various options and the [official documentation][Documentation] for more usage scenarios.
+See the [samples project][ConfigurationManagerSamples] project for a complete example of all the various options.
 
-## Resources
+[AspNet5]: https://docs.asp.net/en/latest/
+[AspNet5Configuration]: https://docs.asp.net/en/latest/fundamentals/configuration.html
 
-* [Samples][Samples]
-* [Official Documentation][Documentation]
+[Octopus]: https://octopus.com/
+[OctopusVariables]: http://docs.octopusdeploy.com/display/OD/Variables
 
-[CIProject]: https://ci.appveyor.com/project/gusztavvargadr/aspnet-configuration-contrib
-[CIBadge]: https://img.shields.io/appveyor/ci/gusztavvargadr/aspnet-configuration-contrib.svg
-[NuGetPackage]: https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Contrib.GV.ConfigurationManager
-[NuGetBadge]: https://img.shields.io/nuget/v/Microsoft.Extensions.Configuration.Contrib.GV.ConfigurationManager.svg
-[SystemConfigurationConfigurationManager]: https://msdn.microsoft.com/en-us/library/system.configuration.configurationmanager(v=vs.110).aspx
-[aspnet]: https://github.com/aspnet
-[Configuration]: https://github.com/aspnet/Configuration
-[ConfigurationBinder]: https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Binder
-[Samples]: samples/Samples.Host
-[Documentation]: https://docs.asp.net/en/latest/fundamentals/configuration.html
+[XML]: https://msdn.microsoft.com/en-us/library/1xtk877y(v=vs.110).aspx
+[ConfigurationManagerNuGet]: https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Contrib.GV.ConfigurationManager
+[ConfigurationBinder]: https://docs.asp.net/en/latest/fundamentals/configuration.html#using-options-and-configuration-objects
+[ConfigurationManagerSamples]: ../tree/develop/samples/ConfigurationManager.Samples.Host
