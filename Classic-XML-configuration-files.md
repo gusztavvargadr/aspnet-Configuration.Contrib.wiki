@@ -1,4 +1,4 @@
-**Contents** [Getting started][GettingStarted] | [Application settings][ApplicationSettings] | [Connection strings][Connection strings] | [Custom files][CustomFiles]
+**Contents** [Getting started][GettingStarted] | [Application settings][ApplicationSettings] | [Connection strings][ConnectionStrings] | [Custom files][CustomFiles] | [Summary][Summary]
 
 Independently of how weird it is to lock an advanced abstraction to its legacy roots, by using these providers you can easily load your existing `Web.config`, `app.config` or other [custom][CustomFiles] [classic XML configuration files][XML] to wire up the [application settings][ApplicationSettings] and [connection strings][ConnectionStrings] in the new system.
 
