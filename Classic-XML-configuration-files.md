@@ -1,8 +1,10 @@
-Independently of how weird it is to lock an advanced abstraction to its legacy roots, by using these providers you can easily process your current `Web.config`, `app.config` or other [classic XML configuration files][XML] to wire up the application settings and connection strings in the new system.
+**Contents** [Getting started][GettingStarted] | [Application settings][ApplicationSettings] | [Connection strings][Connection strings] | [Custom files][CustomFiles]
+
+Independently of how weird it is to lock an advanced abstraction to its legacy roots, by using these providers you can easily load your existing `Web.config`, `app.config` or other [custom][CustomFiles] [classic XML configuration files][XML] to wire up the [application settings][ApplicationSettings] and [connection strings][ConnectionStrings] in the new system.
 
 ## Getting started
 
-To get started, just reference the [ConfigurationManager NuGet package][NuGet] in your project and import the standard `Microsoft.Extensions.Configuration` namespace.
+To get started, just reference the [ConfigurationManager NuGet package][NuGet] in your project and import the default `Microsoft.Extensions.Configuration` namespace.
 
 ## Application settings
 
@@ -103,6 +105,8 @@ var connectionString = configuration["Data:DefaultConnection:ConnectionString"];
 var providerName = configuration["Data:DefaultConnection:ProviderName"];
 ```
 
+## Custom files
+
 Besides the default application configuration files, you can load your settings from any custom XML file too:
 
 ```csharp
@@ -115,9 +119,17 @@ var configuration = configurationBuilder.Build();
 
 This version, of course, also supports the custom delimiters and prefixes for application setting keys and the connection strings setup, too.
 
+## Summary
+
 If you like the capabilities of the new configuration subsystem, don't forget to actually migrate your settings to the new, more flexible providers, supporting, for example, working with JSON or loading multiple layers of providers. These libraries are intended to be used only as the very first step of that process.
 
 See the [samples project][Samples] for a complete example of all the various options.
+
+[GettingStarted]: #getting-started
+[ApplicationSettings]: #application-settings
+[ConnectionStrings]: #connection-strings
+[CustomFiles]: #custom-files
+[Summary]: #summary
 
 [AspNet5]: https://docs.asp.net/en/latest/
 [AspNet5Configuration]: https://docs.asp.net/en/latest/fundamentals/configuration.html
