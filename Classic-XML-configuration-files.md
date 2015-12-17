@@ -131,9 +131,6 @@ See the [samples project][Samples] for a complete example of all the various opt
 [CustomFiles]: #custom-files
 [Summary]: #summary
 
-[AspNet5]: https://docs.asp.net/en/latest/
-[AspNet5Configuration]: https://docs.asp.net/en/latest/fundamentals/configuration.html
-
 [XML]: https://msdn.microsoft.com/en-us/library/1xtk877y(v=vs.110).aspx
 [NuGet]: https://www.nuget.org/packages/GV.AspNet.Configuration.Contrib.ConfigurationManager
 [Options]: https://docs.asp.net/en/latest/fundamentals/configuration.html#using-options-and-configuration-objects
