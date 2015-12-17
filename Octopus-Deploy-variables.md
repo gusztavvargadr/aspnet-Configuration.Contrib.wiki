@@ -55,7 +55,7 @@ Variable substitution also works as expected, the value like:
 var value = configuration["OctoFXDatabase"];
 ```
 
-Will resolve to the variable references correctly, again, according to the requested environment and machine scope.
+Will resolve the variable references correctly, again, according to the requested environment and machine scope.
 
 Binding and mapping to even [complex, typed hierarchies][Options] also works. With a settings definition like:
 
@@ -83,7 +83,7 @@ var databaseSettings = configuration.Get<DatabaseSettings>("Database");
 
 ## Summary
 
-Although the retrieval of sensitive variables is not supported through this mechanism, this approach might be a very good start for a centralized configuration implementation for most of your application settings.
+Although the retrieval of sensitive variables is not supported through this mechanism, this approach might be a good start for a centralized configuration implementation for most of your application settings.
 
 See the [samples project][Samples] for a complete example of all the various options.
 
